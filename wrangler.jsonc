@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slack-deepseek-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  // 공개해도 되는 설정값. 비밀값은 `wrangler secret put` 으로 넣는다 (README 5단계).
+  "vars": {
+    "DEEPSEEK_MODEL": "deepseek-v4-flash",
+    "SHEET_ID": "17Up2WjH9F-kLUcHWmUtsFV56kN0nrnLaz5kL8OPfh5M",
+    "ALLOW_SHEET_WRITE": "true"
+  }
+}

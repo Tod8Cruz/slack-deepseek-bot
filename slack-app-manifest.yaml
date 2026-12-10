@@ -1,0 +1,25 @@
+# api.slack.com/apps → Create New App → From a manifest → 이 내용 붙여넣기
+# request_url 은 Worker 배포 후 받은 주소로 바꾼다 (README 3~4단계)
+display_information:
+  name: DeepSeek Agent
+  description: 멘션하면 슬랙 메시지와 구글 시트를 확인해서 답해주는 봇
+features:
+  bot_user:
+    display_name: deepseek-agent
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read   # @멘션 이벤트 받기
+      - chat:write          # 답장 쓰기
+      - channels:history    # 공개 채널 메시지 읽기
+      - groups:history      # 비공개 채널 메시지 읽기
+settings:
+  event_subscriptions:
+    request_url: https://slack-deepseek-bot.YOUR-SUBDOMAIN.workers.dev
+    bot_events:
+      - app_mention        # @멘션 → 항상 답함
+      - message.channels   # 공개 채널 스레드 후속 메시지 (봇이 참여한 스레드만 반응)
+      - message.groups     # 비공개 채널 스레드 후속 메시지
+  org_deploy_enabled: false
+  socket_mode_enabled: false

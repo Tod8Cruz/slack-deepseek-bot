@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.key.json
+.env
+.gstack/
+.gstack/
+prompt-logs/
+.DS_Store
