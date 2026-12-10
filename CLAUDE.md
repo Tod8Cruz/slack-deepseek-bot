@@ -68,3 +68,9 @@
 - 지뢰:
   - Signing Secret 과 Client Secret 은 둘 다 32자리 hex 라 형식 검사로 구분 불가 → 12-06 의 Request URL 실패 원인은 여전히 사람이 확인해야 함.
   - wrangler v4 는 `wrangler dev` 때 `.env` 도 자동 로드한다(`.dev.vars` 가 있으면 그쪽 우선). `GOOGLE_SERVICE_ACCOUNT_FILE` 은 경로라 Worker 가 못 쓰므로, 로컬 dev 는 여전히 `.dev.vars` 에 한 줄 JSON 이 필요.
+
+### 2026-12-10 — GitHub 공개 저장소 생성
+- 이 폴더만 독립 git 저장소로 init → https://github.com/Tod8Cruz/slack-deepseek-bot (**public**). 상위 edu-contents 는 git 이 아님.
+- `.gitignore` 에 `.gstack/`(로컬 도구 토큰), `prompt-logs/`(세션 기록, 무관 파일 섞임) 추가.
+- README·`docs/demo.png`·`README.pdf` 에 `SHEET_ID`(wrangler.jsonc)와 데모 시트 화면이 공개됨 — 시트 공유 설정은 서비스 계정·본인만 유지할 것.
+- 지뢰: `README.pdf` 는 README 스냅샷. README 고치면 make-pdf 로 재생성 (mermaid `<b>`, `<details>` 는 임시 사본에서 걷어내고 렌더해야 깨지지 않음).
